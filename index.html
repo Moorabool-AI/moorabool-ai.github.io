@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moorabool AI Consulting — Practical Cloud, Data & Automation</title>
+  <meta name="description" content="Moorabool AI Consulting helps Australian businesses with automation, AI, and custom applications." />
+  <meta property="og:title" content="Moorabool AI Consulting" />
+  <meta property="og:description" content="Automation, AI, and app development for smarter businesses." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://moorabool-ai.github.io/" />
+  <meta name="theme-color" content="#111827" />
+  <style>
+    /* (same styles as before) */
+    :root {
+      --bg: #0b1220;
+      --card: #111827;
+      --muted: #9ca3af;
+      --text: #e5e7eb;
+      --brand: #22d3ee;
+      --brand-accent: #06b6d4;
+      --ok: #34d399;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background: radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.15), transparent 60%), var(--bg); color: var(--text); }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header { position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(11,18,32,.7); border-bottom: 1px solid #1f2937; z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.3px; }
+    .logo { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, var(--brand), var(--ok)); display: grid; place-items: center; font-weight: 800; color: #0b1220; }
+    .menu a { margin-left: 16px; font-weight: 500; color: #cbd5e1; }
+    .btn { display: inline-block; padding: 12px 18px; border-radius: 12px; font-weight: 600; background: var(--brand); color: #0b1220; border: 1px solid transparent; transition: transform .05s ease, box-shadow .2s ease; box-shadow: 0 8px 30px rgba(34,211,238,.15); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(34,211,238,.22); }
+    .btn-outline { background: transparent; border-color: #334155; color: #e5e7eb; }
+    .hero { padding: 64px 24px 40px; text-align: left; }
+    .hero h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.05; margin: 12px 0 8px; }
+    .hero p { font-size: clamp(16px, 2.7vw, 20px); color: #cbd5e1; max-width: 860px; }
+    .tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 6px 10px; background: #0f172a; border: 1px solid #1f2937; color: #9ca3af; border-radius: 9999px; font-size: 12px; }
+    .cta { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0)); border: 1px solid #1f2937; border-radius: 16px; padding: 18px; }
+    .section { padding: 32px 24px; }
+    .section h2 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 32px); }
+    .muted { color: var(--muted); }
+    .check { font-weight: 600; }
+    .list { display: grid; gap: 10px; }
+    .list li { list-style: none; padding-left: 28px; position: relative; }
+    .list li::before { content: "✔"; position: absolute; left: 0; top: 0; color: var(--ok); }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 9999px; border: 1px solid #334155; color: #a3e635; background: rgba(163,230,53,.08); font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    footer { padding: 40px 24px; border-top: 1px solid #1f2937; color: #94a3b8; }
+    .cols-3 { grid-column: span 3; }
+    .cols-4 { grid-column: span 4; }
+    .cols-6 { grid-column: span 6; }
+    .cols-8 { grid-column: span 8; }
+    .cols-12 { grid-column: span 12; }
+    @media (max-width: 900px) {
+      .cols-3, .cols-4, .cols-6, .cols-8 { grid-column: span 12; }
+      .menu { display:none; }
+    }
+    .badge { font-size: 11px; border:1px solid #334155; padding: 3px 8px; border-radius: 999px; color:#a5b4fc; background: rgba(99,102,241,.08); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .note { font-size: 13px; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo">MA</div> Moorabool AI Consulting</div>
+      <nav class="menu">
+        <a href="#services">Services</a>
+        <a href="#work">Approach</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Book a chat</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <span class="badge">Australia • Melbourne time</span>
+      <h1>Make your business more efficient with <span style="color:var(--brand)">AI‑driven solutions</span></h1>
+      <p>
+        We help businesses become more efficient through smart use of automation, AI, and custom applications. From connecting your systems together to deploying intelligent agents, we deliver <em>business results</em>, not just proofs‑of‑concept.
+      </p>
+      <div class="tags">
+        <div class="tag">Automation</div>
+        <div class="tag">Agentic AI</div>
+        <div class="tag">Voice Agents</div>
+        <div class="tag">App Development</div>
+        <div class="tag">Document Processing</div>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#contact">Free consult</a>
+        <a class="btn btn-outline" href="mailto:hello@YOURDOMAIN">Email us</a>
+      </div>
+    </section>
+
+    <section id="services" class="section container">
+      <h2>What we do</h2>
+      <p class="muted">We specialise in automation, AI, and app development, always with the goal of making your business smarter and more efficient.</p>
+      <div class="grid" style="margin-top:12px;">
+        <div class="card cols-4">
+          <h3>Automation</h3>
+          <ul class="list">
+            <li>Connecting SaaS tools into one workflow</li>
+            <li>Streamlining repetitive processes</li>
+            <li>Integrating email inboxes with CRM systems (example)</li>
+          </ul>
+        </div>
+        <div class="card cols-4">
+          <h3>Artificial Intelligence</h3>
+          <ul class="list">
+            <li>Agentic AI solutions</li>
+            <li>Voice agents for customer engagement</li>
+            <li>Document processing & insights</li>
+          </ul>
+        </div>
+        <div class="card cols-4">
+          <h3>App Development</h3>
+          <ul class="list">
+            <li>Custom business applications</li>
+            <li>Mobile app development</li>
+            <li>Modern, scalable architecture</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section container">
+      <h2>How we work</h2>
+      <div class="grid">
+        <div class="card cols-6">
+          <h3>1) Understand your business</h3>
+          <p class="muted">We begin by learning how your business operates and where technology can make it more efficient and resilient.</p>
+        </div>
+        <div class="card cols-6">
+          <h3>2) Build with smart foundations</h3>
+          <p class="muted">We apply proven approaches in automation, AI, and app development to build solutions aligned with your goals.</p>
+        </div>
+        <div class="card cols-6">
+          <h3>3) Deliver and refine</h3>
+          <p class="muted">We deliver quickly, test thoroughly, and iterate with you to ensure the solution drives lasting business value.</p>
+        </div>
+        <div class="card cols-6">
+          <h3>4) Support and evolve</h3>
+          <p class="muted">We provide flexible support and help your systems evolve as your business grows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>About</h2>
+      <div class="grid">
+        <div class="card cols-8">
+          <p>
+            We’re a team of local engineers based in Moorabool, bringing decades of combined experience across automation, AI, and app development. We focus on building reliable, efficient systems that deliver real value.
+          </p>
+          <p class="note">Public demos & code live at <span class="mono">github.com/moorabool-ai</span>.</p>
+        </div>
+        <aside class="card cols-4">
+          <div class="pill">Available for Sept–Nov</div>
+          <div class="list" style="margin-top:10px;">
+            <li>Automation • AI</li>
+            <li>Custom Apps • Mobile</li>
+            <li>Systems Integration</li>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Let’s chat</h2>
+      <p class="muted">Low‑friction ways to reach us. No automated sales funnels.</p>
+      <div class="grid">
+        <div class="card cols-6">
+          <h3>Email</h3>
+          <p><a href="mailto:hello@YOURDOMAIN">hello@YOURDOMAIN</a></p>
+        </div>
+        <div class="card cols-6">
+          <h3>Calendly</h3>
+          <p>Prefer to book directly? <a href="https://calendly.com/YOUR-HANDLE/intro-call">Choose a time</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container grid">
+      <div class="cols-8">
+        © <span id="y"></span> Moorabool AI Consulting • ABN 00 000 000 000 • Moorabool, Australia
+      </div>
+      <div class="cols-4" style="text-align:right;">
+        <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
